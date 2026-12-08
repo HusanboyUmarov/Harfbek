@@ -771,7 +771,7 @@ static void LayoutAbout(Win* w)
     int isz = S(w, 72);
     Add(w, -1, K_ICON, x0, top, x0 + isz, top + isz);
     Add(w, -1, K_TEXT, x0 + isz + S(w, 20), top + S(w, 2), X1(w), top + S(w, 44), L"Harfbek", true, TS_TITLE);
-    Add(w, -1, K_TEXT, x0 + isz + S(w, 20), top + S(w, 46), X1(w), top + S(w, 68), L"v1.0.0", true, TS_HINT);
+    Add(w, -1, K_TEXT, x0 + isz + S(w, 20), top + S(w, 46), X1(w), top + S(w, 68), L"v1.1.0", true, TS_HINT);
     int dy = top + S(w, 92);
     int dh = TextH(w, w->fBody, T(S_ABOUT_DESC), X1(w) - x0);
     Add(w, -1, K_TEXT, x0, dy, X1(w), dy + dh, T(S_ABOUT_DESC), true, TS_BODY);
@@ -1369,7 +1369,7 @@ static void Paint(Win* w, HDC dc)
     DrawBrand(w, dc);
     DrawNav(w, dc);
     RECT ver = { S(w, 20), w->ch - S(w, 44), S(w, SIDE_W - 12), w->ch - S(w, 20) };
-    Ui_Text(dc, L"v1.0.0", ver, w->fSmall, th.textDim, DT_SINGLELINE | DT_VCENTER | DT_NOPREFIX);
+    Ui_Text(dc, L"v1.1.0", ver, w->fSmall, th.textDim, DT_SINGLELINE | DT_VCENTER | DT_NOPREFIX);
 
     // kontent: sahifa almashuvi paytida fade + 8 px siljish
     float pa = w->an[AN_PAGE].value;
@@ -1582,7 +1582,7 @@ static void AddFromEdit(Win* w)
 // yuklanadi va darhol bo'shatiladi (RAM budjeti).
 static void Browse(Win* w)
 {
-    HMODULE dll = LoadLibraryW(L"comdlg32.dll");
+    HMODULE dll = LoadLibraryExW(L"comdlg32.dll", NULL, LOAD_LIBRARY_SEARCH_SYSTEM32);
     if (!dll) return;
     typedef BOOL (WINAPI *PFN_GetOpenFileNameW)(LPOPENFILENAMEW);
     PFN_GetOpenFileNameW fn = (PFN_GetOpenFileNameW)GetProcAddress(dll, "GetOpenFileNameW");
@@ -2190,7 +2190,7 @@ static LRESULT CALLBACK SettingsWndProc(HWND hwnd, UINT msg, WPARAM wp, LPARAM l
         w->iconBig = (HICON)LoadImageW(g_hInst, MAKEINTRESOURCEW(IDI_APPICON), IMAGE_ICON, big, big, LR_DEFAULTCOLOR);
 
         // sahifa almashuvidagi fade uchun (faqat shu oyna ochiq turganda yuklanadi)
-        w->msimg = LoadLibraryW(L"msimg32.dll");
+        w->msimg = LoadLibraryExW(L"msimg32.dll", NULL, LOAD_LIBRARY_SEARCH_SYSTEM32);
         if (w->msimg)
             w->alphaBlend = (BOOL (WINAPI*)(HDC, int, int, int, int, HDC, int, int, int, int, BLENDFUNCTION))
                             GetProcAddress(w->msimg, "AlphaBlend");
