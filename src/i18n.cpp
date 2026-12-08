@@ -271,10 +271,45 @@ static const wchar_t* STR[S_STR_COUNT][LANG_COUNT] = {
     /*S_PG_MODE_BADGE*/   { L"Joriy rejim: %s", L"Текущий режим: %s", L"Current mode: %s" },
     /*S_PG_DONE*/         { L"Barçasi bajarildi!", L"Всё выполнено!", L"All done!" },
     /*S_PG_UNSAVED*/      { L"Rejim özgartirildi — sinaş uçun avval saqlang",
-                            L"Режим изменён — чтобы попробовать, сначала сохраните",
+                            L"Режим изменён — сначала сохраните",
                             L"Mode changed — save first to try it" },
     /*S_PG_TRY_NOW*/      { L"Hoziroq sinab köring", L"Попробовать сейчас", L"Try it now" },
-};
+
+    // --- kirill -> lotin, inglizcha so'zlarni o'tkazib yuborish, dasturlash muhitlari ---
+    /*S_CONV_CYR2LAT*/    { L"Кирилл  →  Lotin",
+                            L"Кириллица  →  латиница",
+                            L"Cyrillic  →  Latin" },
+    /*S_SET_SKIP_EN*/     { L"Inglizça sözlarga tegmaslik",
+                            L"Не трогать английские слова",
+                            L"Leave English words alone" },
+    /*S_SET_SKIP_EN_HINT*/{ L"shop, search, o'clock kabi sözlar söz tugaşi bilan asliga qaytadi",
+                            L"Слова вроде shop, search, o'clock возвращаются в исходный вид в конце слова",
+                            L"Words like shop, search, o'clock revert to the original when the word ends" },
+    /*S_SET_SKIP_WORDS*/  { L"Mening istisno sözlarim",
+                            L"Мои слова-исключения",
+                            L"My exception words" },
+    /*S_SET_SKIP_WORDS_HINT*/ { L"Vergul yoki böşliq bilan ajrating",
+                            L"Разделяйте запятой или пробелом",
+                            L"Separate with commas or spaces" },
+    /*S_EX_ADD_DEV*/      { L"Dasturlaş muhitlarini qöşiş",
+                            L"Добавить среды разработки",
+                            L"Add code editors" },
+
+    // --- lotin -> kirill, flyout ilova qatori, istisno so'zlarni o'rganish ---
+    /*S_CONV_LAT2CYR*/    { L"Lotin  →  Кирилл",
+                            L"Латиница  →  кириллица",
+                            L"Latin  →  Cyrillic" },
+    /*S_FLY_APP_ON*/      { L"Avto rejim işlayapti", L"Автозамена работает", L"Auto mode is on" },
+    /*S_FLY_APP_OFF*/     { L"Bu dasturda öçirilgan", L"Отключено в этой программе", L"Off in this app" },
+    /*S_FLY_APP_TERM*/    { L"Terminal — doim öçiq", L"Терминал — всегда выкл.", L"Terminal — always off" },
+    /*S_LEARN_ASK*/       { L"«%s» sözini istisnoga qöşaymi?",
+                            L"Добавить «%s» в исключения?",
+                            L"Add “%s” to exception words?" },
+    /*S_LEARN_NO*/        { L"Kerak emas", L"Не надо", L"No thanks" },
+    /*S_SET_LEARN*/       { L"Istisno sözlarni taklif qiliş", L"Предлагать слова-исключения", L"Suggest exception words" },
+    /*S_SET_LEARN_HINT*/  { L"Bir sözdagi almaştiriş ⌫ bilan ikki marta qaytarsangiz, uni istisnoga qöşişni taklif qiladi",
+                            L"Если дважды отменить замену в одном слове клавишей ⌫, предложим добавить его в исключения",
+                            L"If you undo a replacement in the same word twice with ⌫, we offer to add it to exceptions" },};
 
 const wchar_t* T(StrId id)
 {
